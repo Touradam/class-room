@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Tools Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🎓 Classroom Tools Hub</h1>
+        <p>Quick access to essential classroom management tools</p>
+    </header>
+
+    <nav class="tool-nav">
+        <button class="nav-btn active" data-tool="home">🏠 Home</button>
+        <button class="nav-btn" data-tool="calculator">🧮 Calculator</button>
+        <button class="nav-btn" data-tool="counter">📊 Counter</button>
+        <button class="nav-btn" data-tool="timer">⏰ Timer</button>
+        <button class="nav-btn" data-tool="stopwatch">⏱️ Stopwatch</button>
+        <button class="nav-btn" data-tool="scoreboard">🏆 Scoreboard</button>
+    </nav>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="tool-section active">
+            <h2>Welcome to Your Classroom Hub! 🌟</h2>
+            <div class="tool-grid">
+                <div class="tool-card" data-tool="calculator">
+                    <div class="tool-icon">🧮</div>
+                    <h3>Calculator</h3>
+                    <p>Quick math calculations</p>
+                    <button class="pin-btn" data-tool="calculator">📌</button>
+                </div>
+                <div class="tool-card" data-tool="counter">
+                    <div class="tool-icon">📊</div>
+                    <h3>Click Counter</h3>
+                    <p>Tally points & repetitions</p>
+                    <button class="pin-btn" data-tool="counter">📌</button>
+                </div>
+                <div class="tool-card" data-tool="timer">
+                    <div class="tool-icon">⏰</div>
+                    <h3>Countdown Timer</h3>
+                    <p>Set time limits & alarms</p>
+                    <button class="pin-btn" data-tool="timer">📌</button>
+                </div>
+                <div class="tool-card" data-tool="stopwatch">
+                    <div class="tool-icon">⏱️</div>
+                    <h3>Stopwatch</h3>
+                    <p>Track elapsed time</p>
+                    <button class="pin-btn" data-tool="stopwatch">📌</button>
+                </div>
+                <div class="tool-card" data-tool="scoreboard">
+                    <div class="tool-icon">🏆</div>
+                    <h3>Team Scoreboard</h3>
+                    <p>Track team scores</p>
+                    <button class="pin-btn" data-tool="scoreboard">📌</button>
+                </div>
+            </div>
+            <div id="pinned-tools" class="pinned-section" style="display: none;">
+                <h3>📌 Pinned Tools</h3>
+                <div class="pinned-grid"></div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="tool-section">
+            <h2>🧮 Calculator</h2>
+            <div class="calculator">
+                <div class="calc-display">
+                    <input type="text" id="calc-display" readonly value="0">
+                </div>
+                <div class="calc-buttons">
+                    <button class="calc-btn clear" onclick="clearCalc()">C</button>
+                    <button class="calc-btn clear" onclick="deleteLast()">⌫</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('/')">/</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('*')">×</button>
+                    
+                    <button class="calc-btn number" onclick="appendToDisplay('7')">7</button>
+                    <button class="calc-btn number" onclick="appendToDisplay('8')">8</button>
+                    <button class="calc-btn number" onclick="appendToDisplay('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('-')">-</button>
+                    
+                    <button class="calc-btn number" onclick="appendToDisplay('4')">4</button>
+                    <button class="calc-btn number" onclick="appendToDisplay('5')">5</button>
+                    <button class="calc-btn number" onclick="appendToDisplay('6')">6</button>
+                    <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
+                    
+                    <button class="calc-btn number" onclick="appendToDisplay('1')">1</button>
+                    <button class="calc-btn number" onclick="appendToDisplay('2')">2</button>
+                    <button class="calc-btn number" onclick="appendToDisplay('3')">3</button>
+                    <button class="calc-btn equals" onclick="calculate()" rowspan="2">=</button>
+                    
+                    <button class="calc-btn number zero" onclick="appendToDisplay('0')">0</button>
+                    <button class="calc-btn number" onclick="appendToDisplay('.')">.</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Counter Section -->
+        <section id="counter" class="tool-section">
+            <h2>📊 Click Counter</h2>
+            <div class="counter-container">
+                <div class="counter-display">
+                    <span id="counter-value">0</span>
+                </div>
+                <div class="counter-controls">
+                    <button class="counter-btn increment" onclick="incrementCounter()">+1</button>
+                    <button class="counter-btn decrement" onclick="decrementCounter()">-1</button>
+                    <button class="counter-btn reset" onclick="resetCounter()">Reset</button>
+                </div>
+                <div class="counter-presets">
+                    <button class="preset-btn" onclick="addToCounter(5)">+5</button>
+                    <button class="preset-btn" onclick="addToCounter(10)">+10</button>
+                    <button class="preset-btn" onclick="addToCounter(-5)">-5</button>
+                    <button class="preset-btn" onclick="addToCounter(-10)">-10</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section id="timer" class="tool-section">
+            <h2>⏰ Countdown Timer</h2>
+            <div class="timer-container">
+                <div class="timer-display">
+                    <span id="timer-display">05:00</span>
+                </div>
+                <div class="timer-controls">
+                    <button class="timer-btn start" onclick="startTimer()">▶️ Start</button>
+                    <button class="timer-btn pause" onclick="pauseTimer()">⏸️ Pause</button>
+                    <button class="timer-btn reset" onclick="resetTimer()">🔄 Reset</button>
+                </div>
+                <div class="timer-presets">
+                    <button class="preset-btn" onclick="setTimer(60)">1 min</button>
+                    <button class="preset-btn" onclick="setTimer(300)">5 min</button>
+                    <button class="preset-btn" onclick="setTimer(600)">10 min</button>
+                    <button class="preset-btn" onclick="setTimer(900)">15 min</button>
+                    <button class="preset-btn" onclick="setTimer(1800)">30 min</button>
+                </div>
+                <div class="timer-custom">
+                    <input type="number" id="custom-minutes" placeholder="Min" min="0" max="99">
+                    <input type="number" id="custom-seconds" placeholder="Sec" min="0" max="59">
+                    <button class="timer-btn custom" onclick="setCustomTimer()">Set Custom</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stopwatch Section -->
+        <section id="stopwatch" class="tool-section">
+            <h2>⏱️ Stopwatch</h2>
+            <div class="stopwatch-container">
+                <div class="stopwatch-display">
+                    <span id="stopwatch-display">00:00:00</span>
+                </div>
+                <div class="stopwatch-controls">
+                    <button class="stopwatch-btn start" onclick="startStopwatch()">▶️ Start</button>
+                    <button class="stopwatch-btn stop" onclick="stopStopwatch()">⏹️ Stop</button>
+                    <button class="stopwatch-btn reset" onclick="resetStopwatch()">🔄 Reset</button>
+                    <button class="stopwatch-btn lap" onclick="recordLap()">📝 Lap</button>
+                </div>
+                <div class="lap-times" id="lap-times"></div>
+            </div>
+        </section>
+
+        <!-- Scoreboard Section -->
+        <section id="scoreboard" class="tool-section">
+            <h2>🏆 Team Scoreboard</h2>
+            <div class="scoreboard-container">
+                <div class="team-controls">
+                    <input type="text" id="team-name-input" placeholder="Enter team name">
+                    <button class="add-team-btn" onclick="addTeam()">Add Team</button>
+                    <button class="reset-scores-btn" onclick="resetAllScores()">Reset All</button>
+                </div>
+                <div class="teams-grid" id="teams-grid">
+                    <!-- Teams will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
